@@ -1,0 +1,4 @@
+<form action="{% url 'enviar_mensagem' %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Enviar Mensagem</button>
+</form>

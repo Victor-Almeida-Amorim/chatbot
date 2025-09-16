@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chatbot</title>
+</head>
+<body>
+    <h1>Chatbot</h1>
+    <form method="post" id="chat-form">
+        {% csrf_token %}
+        <input type="text" name="message" id="message" autocomplete="off">
+        <button type="submit">Enviar</button>
+    </form>
+    <div id="chat-response"></div>
+
+    <script>
+        const form = document.getElementById('chat-form');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const message = document.getElementById('message').value;
+            fetch("{% url 'chat' %}", {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'message=' + encodeURIComponent(message)
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('chat-response').innerText = data.response;
+            });
+        });
+    </script>
+</body>
+</html>

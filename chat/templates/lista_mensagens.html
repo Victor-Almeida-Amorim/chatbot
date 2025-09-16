@@ -1,0 +1,9 @@
+<h1>Mensagens do WhatsApp</h1>
+<ul>
+  {% for mensagem in mensagens %}
+    <li>
+      <strong>{{ mensagem.sender }}</strong>: {{ mensagem.content }}
+      <small>({{ mensagem.timestamp }})</small>
+    </li>
+  {% endfor %}
+</ul>
