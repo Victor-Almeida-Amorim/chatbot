@@ -6,13 +6,13 @@ from django.core.management.base import BaseCommand
 from django_apscheduler.jobstores import DjangoJobStore
 from django_apscheduler.models import DjangoJobExecution
 from django_apscheduler import util
-from chat.tarefas import tarefa
+from chat.tarefas import executar_envio_de_mensagens
+from apscheduler.triggers.cron import CronTrigger
 
 logger = logging.getLogger(__name__)
 
 @util.close_old_connections
 def delete_old_job_executions(max_age=604_800):
-    """Deleta execuções de tarefas que são mais antigas que `max_age`."""
     DjangoJobExecution.objects.delete_old_job_executions(max_age)
 
 class Command(BaseCommand):
@@ -23,8 +23,8 @@ class Command(BaseCommand):
         scheduler.add_jobstore(DjangoJobStore(), "default")
 
         scheduler.add_job(
-            tarefa,
-            trigger=IntervalTrigger(seconds=10),  
+            executar_envio_de_mensagens,
+            trigger=CronTrigger(hour=8, minute=30),
             id="minha_tarefa_agendada",           
             max_instances=1,
             replace_existing=True,
