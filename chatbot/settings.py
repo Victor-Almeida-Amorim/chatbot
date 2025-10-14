@@ -81,10 +81,10 @@ WSGI_APPLICATION = 'chatbot.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'base_tcc',
-        'USER': 'usuario_tcc',
-        'PASSWORD': '123456',
-        'HOST': '127.0.0.1',
+        'NAME': 'chatbot_postgresql',
+        'USER': 'master_login',
+        'PASSWORD': 'Chatbot_2025',
+        'HOST': 'chatbot-production-1.cdi8wewg89vj.sa-east-1.rds.amazonaws.com',
         'PORT': '5432',
     }
 }
