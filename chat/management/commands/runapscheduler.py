@@ -24,8 +24,8 @@ class Command(BaseCommand):
 
         scheduler.add_job(
             executar_envio_de_mensagens,
-            trigger=CronTrigger(hour=8, minute=30),
-            id="minha_tarefa_agendada",           
+            trigger=IntervalTrigger(seconds=10), #trigger=CronTrigger(hour=8, minute=30),
+            id="minha_tarefa_agendada",
             max_instances=1,
             replace_existing=True,
         )

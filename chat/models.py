@@ -28,11 +28,17 @@ class Respostas(models.Model):
         return f"{self.nome} (Resposta1: {self.resposta1}, Resposta2: {self.resposta2}, Resposta3: {self.resposta3})"
 
 class Pacientes(models.Model):
+    class TipoProcedimentoChoices(models.TextChoices):
+        ORTOPEDIA = 'ORTOPEDIA', 'Ortopedia'
+        GERAL = 'GERAL', 'Geral'
     nome = encrypt(models.CharField(max_length=255))
     numero = encrypt(models.CharField(max_length=255))
-    data_alta = encrypt(models.CharField())
-    data_alta = models.DateField(null=True, blank=True)
-    consentimento = models.BooleanField(default=True)
+    data_procedimento = models.DateField(null=True, blank=True)
+    tipo_procedimento = models.CharField(
+        max_length=20,
+        choices=TipoProcedimentoChoices.choices,
+        default=TipoProcedimentoChoices.GERAL,
+    )
     termo_de_consentimento = models.URLField(max_length=255, blank=True, null=True)
     criado_em = models.DateTimeField(auto_now_add=True)
     modificado_em = models.DateTimeField(auto_now=True)

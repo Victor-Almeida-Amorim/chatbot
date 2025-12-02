@@ -78,13 +78,24 @@ WSGI_APPLICATION = 'chatbot.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
+'''DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'chatbot_postgresql',
         'USER': 'master_login',
         'PASSWORD': 'Chatbot_2025',
         'HOST': 'chatbot-production-1.cdi8wewg89vj.sa-east-1.rds.amazonaws.com',
+        'PORT': '5432',
+    }
+}'''
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'chatbot_teste',
+        'USER': 'chatbot_teste',
+        'PASSWORD': '123456',
+        'HOST': '127.0.0.1',
         'PORT': '5432',
     }
 }
