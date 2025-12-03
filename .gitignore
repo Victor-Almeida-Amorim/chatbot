@@ -2,3 +2,5 @@
 venv/
 backup_dados.json
 db.sqlite
+key.json
+
