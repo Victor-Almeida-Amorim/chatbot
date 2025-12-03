@@ -50,7 +50,7 @@ def receber(request):
             )
 
             sim_count = [data["resposta1"], data["resposta2"], data["resposta3"]].count("SIM")
-            if sim_count >=2:
+            if sim_count >=1:
                 sucesso = enviar(data["nome"], data["numero"])
                 if sucesso == False:
                     return JsonResponse({"status": "erro_envio", "mensagem": "Falha no WhatsApp. Linha mantida."},
@@ -62,7 +62,6 @@ def receber(request):
         except json.JSONDecodeError:
             return JsonResponse({'status': 'error', 'message': 'JSON inválido no corpo da requisição.'}, status=400)
         except Exception as e:
-            # Isso captura erros genéricos e mostra no retorno JSON
             return JsonResponse({'status': 'error', 'message': f'Ocorreu um erro inesperado: {str(e)}'}, status=500)
 
     return JsonResponse({"erro": "Método não permitido"}, status=405)
